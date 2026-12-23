@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myanglish → Burmese Unicode</title>
-<meta name="description" content="Type romanized Burmese (Myanglish), convert with the Burglish engine, and get Burmese Unicode via Rabbit Converter.">
+<title>Myanglish Translit</title>
+<meta name="description" content="Real-time phonetic translation from Myanglish to Burmese Unicode script. Type romanized Burmese, get Burmese Unicode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
 <!-- Burglish engine styles, loaded from the original site (closed source; not copied) -->
 <link rel="stylesheet" href="https://burglish.my-mm.org/latest/trunk/web/lib.css">
 <link rel="stylesheet" href="https://burglish.my-mm.org/latest/trunk/web/hash.css">
@@ -12,46 +15,72 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="container">
-  <header>
-    <h1>Myanglish → မြန်မာ Unicode</h1>
-    <p class="sub">Type romanized Burmese syllable by syllable. Pick candidates with
-      <kbd>Space</kbd> to cycle, <kbd>Enter</kbd> / number keys / click to select.
-      The Burglish engine produces Zawgyi; Rabbit converts it to Unicode live below.</p>
+<main class="page">
+  <!-- Brutalist background decoration (from hm-zaw/myanglish-translit) -->
+  <div class="top-bar" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">က</div>
+
+  <header class="hero">
+    <h1>Myanglish <span>Translit</span></h1>
+    <p>Real-time phonetic translation from Myanglish to Burmese Unicode script.
+      Start typing below — pick candidates with <kbd>Space</kbd> to cycle,
+      <kbd>Enter</kbd> / number keys / click to select.</p>
   </header>
 
   <section class="examples" aria-label="Examples">
-    <span>Try:</span>
+    <span class="examples-label">Try</span>
     <button type="button" class="chip" data-type="min ga lar par">mingalar par</button>
     <button type="button" class="chip" data-type="nay kaung lar">nay kaung lar</button>
     <button type="button" class="chip" data-type="hta min sar pyi p lar">htamin sar pyi p lar</button>
     <button type="button" class="chip" data-type="kyay zuu tin par tal">kyay zuu tin par tal</button>
   </section>
 
-  <label for="myanglish">Myanglish input (Burglish IME)</label>
-  <!-- The Burglish engine rewrites this wrapper's HTML and adds its menu/dropdown.
-       Keep the textarea alone inside #ime-wrap. -->
-  <div id="ime-wrap">
-    <textarea id="myanglish" rows="5" autocomplete="off"
-      placeholder="e.g. min ga lar par — then press Enter after each syllable"></textarea>
-  </div>
-  <p id="status" class="status">Loading Burglish engine…</p>
+  <div class="workspace">
+    <!-- Input area -->
+    <section class="panel panel-input" aria-label="Myanglish input">
+      <div class="panel-head">
+        <span class="panel-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
+          <label for="myanglish">Myanglish Input</label>
+        </span>
+        <button type="button" id="clear" class="btn" title="Clear input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          Clear
+        </button>
+      </div>
+      <!-- The Burglish engine rewrites this wrapper's HTML and adds its menu/dropdown.
+           Keep the textarea alone inside #ime-wrap. -->
+      <div id="ime-wrap">
+        <textarea id="myanglish" rows="5" autocomplete="off"
+          placeholder="Type your Myanglish here..."></textarea>
+      </div>
+      <p id="status" class="status">Loading Burglish engine…</p>
+    </section>
 
-  <div class="output-head">
-    <label for="unicode">Burmese Unicode output</label>
-    <div class="actions">
-      <button type="button" id="copy">Copy</button>
-      <button type="button" id="clear">Clear</button>
-    </div>
+    <!-- Output area -->
+    <section class="panel panel-output" aria-label="Burmese Unicode output">
+      <div class="panel-head panel-head-dark">
+        <span class="panel-label">
+          <label for="unicode">Burmese Output</label>
+        </span>
+        <span class="output-tools">
+          <span id="copy-status" class="copy-status" aria-live="polite"></span>
+          <button type="button" id="copy" class="btn btn-light" title="Copy output">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Copy
+          </button>
+        </span>
+      </div>
+      <textarea id="unicode" rows="5" readonly placeholder="Awaiting input..."></textarea>
+    </section>
   </div>
-  <textarea id="unicode" rows="5" readonly placeholder="Unicode output appears here"></textarea>
-  <p id="copy-status" class="status" aria-live="polite"></p>
 
   <footer>
     <p>Powered by <a href="https://burglish.my-mm.org/latest/trunk/web/testarea.htm" target="_blank" rel="noopener">Burglish</a>
       (© 2006–2009 Burglish.com / MMGeeks.org / Soe Min; engine loaded from the original site, not copied)
       and <a href="https://www.rabbit-converter.org/" target="_blank" rel="noopener">Rabbit Converter</a>
-      by saturngod (<a href="https://github.com/Rabbit-Converter/Rabbit" target="_blank" rel="noopener">source</a>, WTFPL licence).
+      by saturngod (<a href="https://github.com/Rabbit-Converter/Rabbit" target="_blank" rel="noopener">source</a>, WTFPL licence),
+      which converts Burglish's Zawgyi output to Unicode live.
       Conversion is not guaranteed 100% correct — check tones before sending.</p>
   </footer>
 </main>

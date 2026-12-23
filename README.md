@@ -3,6 +3,14 @@
 A small static web app: type romanized Burmese (Myanglish), get Burmese
 Unicode text you can copy anywhere.
 
+The UI is Htet's own design from
+[hm-zaw/myanglish-translit](https://github.com/hm-zaw/myanglish-translit) —
+brutalist white/black, Space Grotesk + Padauk, giant က watermark, and the
+two-panel workspace (gray input panel, black output header) — translated
+from Tailwind/React to plain HTML/CSS, no build step. Elements tied to that
+app's dictionary (direction swap, virtual keyboard, add-word modal) are not
+included; this app's engine is the Burglish IME instead.
+
 ## How it works
 
 ```
@@ -63,7 +71,8 @@ Rabbit Converter scripts.
 ## Files
 
 - `index.html` — page structure, engine script/style links, credits footer
-- `css/style.css` — layout (mobile-friendly, light/dark aware)
+- `css/style.css` — myanglish-translit brutalist UI in plain CSS
+  (mobile-friendly; light theme, as in the original)
 - `js/app.js` — loads Burglish via its own `hH()` loader, attaches the IME
   with `gZ()`, polls the textarea, runs `Rabbit.zg2uni`, example auto-typing,
   copy/clear buttons
