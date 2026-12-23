@@ -24,6 +24,10 @@ Myanglish typing ──► Burglish IME ──► Zawgyi text ──► Rabbit z
 2. **Rabbit Converter** (`Rabbit.zg2uni`) converts that Zawgyi text to
    standard Burmese Unicode, live, in the output box.
 
+The left (input) panel is badged **Zawgyi** and renders with the Zawgyi-One
+webfont (runtime-loaded via jsDelivr, not vendored); the right (output)
+panel is badged **Unicode** — copy from that side.
+
 Example buttons auto-type the phrase syllable by syllable and accept the top
 candidate each time, so tones can occasionally be off (e.g. `nay kaung lar`
 → နေကောင်လာ instead of နေကောင်းလား). When typing yourself, pick the right

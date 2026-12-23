@@ -42,6 +42,7 @@
         <span class="panel-label">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
           <label for="myanglish">Myanglish Input</label>
+          <span class="badge badge-zawgyi" title="Burglish writes Zawgyi encoding in this box">Zawgyi</span>
         </span>
         <button type="button" id="clear" class="btn" title="Clear input">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -54,6 +55,7 @@
         <textarea id="myanglish" rows="5" autocomplete="off"
           placeholder="Type your Myanglish here..."></textarea>
       </div>
+      <p class="panel-note">Typing area — Burglish writes <strong>Zawgyi</strong> here.</p>
       <p id="status" class="status">Loading Burglish engine…</p>
     </section>
 
@@ -62,16 +64,18 @@
       <div class="panel-head panel-head-dark">
         <span class="panel-label">
           <label for="unicode">Burmese Output</label>
+          <span class="badge badge-unicode" title="Converted to Unicode — copy this side">Unicode</span>
         </span>
         <span class="output-tools">
           <span id="copy-status" class="copy-status" aria-live="polite"></span>
           <button type="button" id="copy" class="btn btn-light" title="Copy output">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            Copy
+            Copy Unicode
           </button>
         </span>
       </div>
       <textarea id="unicode" rows="5" readonly placeholder="Awaiting input..."></textarea>
+      <p class="panel-note panel-note-dark">Converted <strong>Unicode</strong> — copy this side.</p>
     </section>
   </div>
 
