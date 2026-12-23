@@ -60,7 +60,9 @@ body {
   gap: 16px; margin-bottom: 48px;
 }
 .hero h1 {
-  margin: 0;
+  /* Burglish lib.css sets h1{border-bottom:thin solid;padding:5pt;
+     text-align:center} — that border was the line through the heading. */
+  margin: 0; padding: 0; border: 0; text-align: left;
   font-size: 2.25rem; font-weight: 700;
   letter-spacing: -0.05em; text-transform: uppercase; color: #000;
 }
@@ -129,10 +131,30 @@ kbd {
 .output-tools { display: flex; align-items: center; gap: 8px; }
 .copy-status { font-size: .75rem; color: #fff; }
 
-/* Textareas (input is rewritten by the Burglish IME; style by id + wrapper) */
-#ime-wrap { position: relative; flex: 1; display: flex; }
+/* Textareas (input is rewritten by the Burglish IME; style by id + wrapper).
+   Burglish injects siblings around the textarea inside #ime-wrap:
+   <br>, a toolbar <span> (menu/tips/font dropdown/Correct Syntax),
+   <br>, #hQ character box, <br>, #myanglishdrop candidate dropdown,
+   <br>, #myanglishspan hidden measuring span.
+   #ime-wrap MUST be a column: as a flex row those siblings squeezed
+   the textarea into a narrow column (live bug, 23 Dec 2026). */
+#ime-wrap {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+}
+#ime-wrap > br { display: none; }
+/* Hide Burglish's own toolbar to match the reference UI (no toolbar there).
+   F2 (menu) / F8 (typewriter) keyboard toggles still work; font stays
+   Zawgyi-One, which the Rabbit zg2uni step requires. */
+#ime-wrap > span:not([id]) { display: none !important; }
+/* Candidate dropdown: Burglish hash.css already positions it absolute
+   (z-index 100); keep it out of the flex flow and above the panels. */
+#myanglishdrop { position: absolute; z-index: 100; flex: none; }
+/* Hidden measuring span must not take a flex row. */
+#myanglishspan { position: absolute; }
+#hQ { flex: none; }
 #ime-wrap textarea, #myanglish {
-  width: 100%; flex: 1; padding: 24px;
+  width: 100%; flex: 1 1 auto; min-height: 0; padding: 24px;
   background: transparent; border: 0; resize: none; outline: none;
   font-family: var(--font-sans); font-weight: 300;
   font-size: 1.25rem; line-height: 1.625; color: #000;
