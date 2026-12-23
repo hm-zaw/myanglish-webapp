@@ -12,6 +12,9 @@
   var status = document.getElementById('status');
   var copyStatus = document.getElementById('copy-status');
   var lastValue = null;
+  var MAX_LOAD_ATTEMPTS = 4;
+  var engineReady = false;
+  var pollingStarted = false;
 
   function convert() {
     // The IME rewrites the textarea; always re-fetch it.
@@ -29,19 +32,31 @@
   }
 
   function startPolling() {
+    if (pollingStarted) return;
+    pollingStarted = true;
     // IME inserts text programmatically, so 'input' events are not reliable.
     setInterval(convert, 250);
     document.addEventListener('keyup', convert);
     document.addEventListener('click', function () { setTimeout(convert, 50); });
   }
 
-  function initBurglish() {
-    if (typeof window.hH !== 'function') {
-      status.textContent = 'Burglish loader failed. Check your connection, or use the original test area.';
-      return;
-    }
+  function showLoadFailure(message) {
+    status.textContent = message + ' ';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.id = 'burglish-retry';
+    retry.className = 'btn';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', function () { loadBurglish(1, true); });
+    status.appendChild(retry);
+  }
+
+  function initEngine() {
+    if (engineReady) return;
     // hH(modules, callback, baseUrl) is Burglish's own loader from basic.js.
     window.hH('lib,burglish,burmese,syllable', function () {
+      if (engineReady) return;
+      engineReady = true;
       window.gZ({ id: 'myanglish', N_: true, self: true, KY: false, rows: 5 });
       status.textContent = 'Burglish v' + (window.gv || '') +
         ' ready. Type a syllable, then Enter to accept the top candidate ' +
@@ -49,14 +64,50 @@
       startPolling();
       convert();
     }, BURGLISH_BASE);
-    // If the engine scripts never arrive, say so instead of spinning forever.
+    // If the engine modules never arrive, say so instead of spinning forever.
+    // Retry re-runs the whole load (fresh basic.js, then hH again).
     setTimeout(function () {
-      if (typeof window.gZ !== 'function') {
-        status.textContent = 'Burglish engine did not load from burglish.my-mm.org. ' +
-          'Check your connection and reload.';
+      if (!engineReady) {
+        showLoadFailure('Burglish engine did not load from burglish.my-mm.org. ' +
+          'Check your connection, or use the original test area.');
       }
     }, 10000);
   }
+
+  // Load basic.js dynamically with retries: a single failed/blocked request
+  // (adblock, flaky network, stale cache) should not kill the app.
+  function loadBurglish(attempt, forceReload) {
+    if (engineReady) return;
+    if (typeof window.hH === 'function' && attempt === 1 && !forceReload) { initEngine(); return; }
+    status.textContent = 'Loading Burglish engine…' +
+      (attempt > 1 ? ' (attempt ' + attempt + ' of ' + MAX_LOAD_ATTEMPTS + ')' : '');
+    var settled = false;
+    var script = document.createElement('script');
+    // Cache-bust retries so a cached failure/partial file is not reused.
+    script.src = BURGLISH_BASE + 'basic.js' +
+      (attempt > 1 || forceReload ? '?retry=' + attempt + '&t=' + Date.now() : '');
+    function fail() {
+      if (settled) return;
+      settled = true;
+      if (attempt < MAX_LOAD_ATTEMPTS) {
+        setTimeout(function () { loadBurglish(attempt + 1); }, 800 * attempt);
+      } else {
+        showLoadFailure('Burglish loader failed. Check your connection, ' +
+          'or use the original test area.');
+      }
+    }
+    script.onload = function () {
+      if (settled) return;
+      if (typeof window.hH === 'function') { settled = true; initEngine(); }
+      else fail();
+    };
+    script.onerror = fail;
+    // A hung request may fire neither onload nor onerror.
+    setTimeout(fail, 8000);
+    document.head.appendChild(script);
+  }
+
+  function initBurglish() { loadBurglish(1); }
 
   // Simulate real typing so the IME converts the example, syllable by syllable,
   // committing the top candidate with Enter after each syllable.
