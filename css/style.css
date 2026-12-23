@@ -4,6 +4,17 @@
  * gray-50 input panel, black output header, giant က watermark.
  * Tailwind classes from the original translated to plain CSS (no build step).
  */
+/* Zawgyi-One webfont for the Burglish (Zawgyi) input box + candidate
+   dropdown. Runtime-loaded via jsDelivr (verified 23 Dec 2026: HTTP 200,
+   font/ttf, CORS *, TrueType magic bytes); not vendored. Without it,
+   Zawgyi codepoints render as tofu in Unicode fonts. */
+@font-face {
+  font-family: "Zawgyi-One";
+  src: url("https://cdn.jsdelivr.net/gh/moekyawsoe/Myanmar-Fonts@master/ZAWGYI-ONE_V3.1.TTF") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --background: #ffffff;
   --foreground: #000000;
@@ -15,6 +26,9 @@
   --gray-600: #4b5563;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-burmese: "Padauk", "Myanmar Text", "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+  /* Burglish output is Zawgyi encoding: needs a Zawgyi font to render
+     correctly (Unicode fonts show tofu/misordered glyphs). */
+  --font-zawgyi: "Zawgyi-One", "ZawgyiOne", "Zawgyi One", sans-serif;
 }
 * { box-sizing: border-box; }
 body {
@@ -128,6 +142,19 @@ kbd {
 }
 .panel-head-dark .panel-label { color: #fff; }
 .panel-label label { cursor: pointer; }
+/* Encoding badges: left box is Zawgyi, right box is Unicode */
+.badge {
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; padding: 2px 6px; border: 2px solid #000;
+  line-height: 1.4; white-space: nowrap;
+}
+.badge-zawgyi { background: #fff; color: #000; }
+.badge-unicode { background: #fff; color: #000; border-color: #fff; }
+.panel-note {
+  margin: 0; padding: 8px 16px; font-size: .8rem; color: var(--gray-600);
+  border-top: 4px solid var(--gray-200);
+}
+.panel-note strong { color: #000; text-transform: uppercase; letter-spacing: .05em; }
 .output-tools { display: flex; align-items: center; gap: 8px; }
 .copy-status { font-size: .75rem; color: #fff; }
 
@@ -149,14 +176,18 @@ kbd {
 #ime-wrap > span:not([id]) { display: none !important; }
 /* Candidate dropdown: Burglish hash.css already positions it absolute
    (z-index 100); keep it out of the flex flow and above the panels. */
-#myanglishdrop { position: absolute; z-index: 100; flex: none; }
+#myanglishdrop {
+  position: absolute; z-index: 100; flex: none;
+  font-family: var(--font-zawgyi);
+}
+#myanglishdrop * { font-family: var(--font-zawgyi); }
 /* Hidden measuring span must not take a flex row. */
 #myanglishspan { position: absolute; }
 #hQ { flex: none; }
 #ime-wrap textarea, #myanglish {
   width: 100%; flex: 1 1 auto; min-height: 0; padding: 24px;
   background: transparent; border: 0; resize: none; outline: none;
-  font-family: var(--font-sans); font-weight: 300;
+  font-family: var(--font-zawgyi); font-weight: 400;
   font-size: 1.25rem; line-height: 1.625; color: #000;
 }
 @media (min-width: 768px) { #ime-wrap textarea, #myanglish { font-size: 1.5rem; } }
