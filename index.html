@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myanglish → Burmese Unicode</title>
+<meta name="description" content="Type romanized Burmese (Myanglish), convert with the Burglish engine, and get Burmese Unicode via Rabbit Converter.">
+<!-- Burglish engine styles, loaded from the original site (closed source; not copied) -->
+<link rel="stylesheet" href="https://burglish.my-mm.org/latest/trunk/web/lib.css">
+<link rel="stylesheet" href="https://burglish.my-mm.org/latest/trunk/web/hash.css">
+<link rel="stylesheet" href="https://burglish.my-mm.org/latest/trunk/web/embed.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>Myanglish → မြန်မာ Unicode</h1>
+    <p class="sub">Type romanized Burmese syllable by syllable. Pick candidates with
+      <kbd>Space</kbd> to cycle, <kbd>Enter</kbd> / number keys / click to select.
+      The Burglish engine produces Zawgyi; Rabbit converts it to Unicode live below.</p>
+  </header>
+
+  <section class="examples" aria-label="Examples">
+    <span>Try:</span>
+    <button type="button" class="chip" data-type="min ga lar par">mingalar par</button>
+    <button type="button" class="chip" data-type="nay kaung lar">nay kaung lar</button>
+    <button type="button" class="chip" data-type="hta min sar pyi p lar">htamin sar pyi p lar</button>
+    <button type="button" class="chip" data-type="kyay zuu tin par tal">kyay zuu tin par tal</button>
+  </section>
+
+  <label for="myanglish">Myanglish input (Burglish IME)</label>
+  <!-- The Burglish engine rewrites this wrapper's HTML and adds its menu/dropdown.
+       Keep the textarea alone inside #ime-wrap. -->
+  <div id="ime-wrap">
+    <textarea id="myanglish" rows="5" autocomplete="off"
+      placeholder="e.g. min ga lar par — then press Enter after each syllable"></textarea>
+  </div>
+  <p id="status" class="status">Loading Burglish engine…</p>
+
+  <div class="output-head">
+    <label for="unicode">Burmese Unicode output</label>
+    <div class="actions">
+      <button type="button" id="copy">Copy</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </div>
+  <textarea id="unicode" rows="5" readonly placeholder="Unicode output appears here"></textarea>
+  <p id="copy-status" class="status" aria-live="polite"></p>
+
+  <footer>
+    <p>Powered by <a href="https://burglish.my-mm.org/latest/trunk/web/testarea.htm" target="_blank" rel="noopener">Burglish</a>
+      (© 2006–2009 Burglish.com / MMGeeks.org / Soe Min; engine loaded from the original site, not copied)
+      and <a href="https://www.rabbit-converter.org/" target="_blank" rel="noopener">Rabbit Converter</a>
+      by saturngod (<a href="https://github.com/Rabbit-Converter/Rabbit" target="_blank" rel="noopener">source</a>, WTFPL licence).
+      Conversion is not guaranteed 100% correct — check tones before sending.</p>
+  </footer>
+</main>
+
+<!-- Rabbit Converter (WTFPL) via CDN; defines global Rabbit with zg2uni/uni2zg -->
+<script src="https://cdn.jsdelivr.net/gh/Rabbit-Converter/Rabbit@master/rabbit.js"></script>
+<!-- Burglish loader from the original site (closed source; runtime-loaded, not copied) -->
+<script src="https://burglish.my-mm.org/latest/trunk/web/basic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
